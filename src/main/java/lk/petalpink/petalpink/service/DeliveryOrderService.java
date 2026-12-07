@@ -22,6 +22,8 @@ public class DeliveryOrderService {
 
     // pos_status_types.status_id for "Despatch" (see reg_id = 1 status group)
     private static final int STATUS_ID_DESPATCH = 4;
+    // pos_status_types.status_id for "Delivered"
+    private static final int STATUS_ID_DELIVERED = 5;
 
     @Autowired
     private DeliveryOrderRepository deliveryOrderRepository;
@@ -42,6 +44,8 @@ public class DeliveryOrderService {
      * courier bag is deducted from stock at this point (once only — guarded by
      * courier_bag_deducted). It is intentionally never added back to stock when
      * an order later moves to Cancel/Return, per business rule.
+     * When moving to "Delivered" (status_id = 5), delivered_date in
+     * pos_main_delivery_order_tb is automatically set to NOW().
      */
     @Transactional
     public void updateDeliveryStatus(Integer deliveryId, Integer statusId, Integer userId) {

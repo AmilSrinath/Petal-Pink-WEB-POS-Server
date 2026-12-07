@@ -126,10 +126,17 @@ public class DeliveryOrderRepository {
     }
 
     public void updateDeliveryStatus(Integer deliveryId, Integer statusId) {
-        jdbcTemplate.update(
-                "UPDATE pos_main_delivery_order_tb SET status_id = ? WHERE delivery_id = ?",
-                statusId, deliveryId
-        );
+        if (statusId != null && (statusId == 5 || statusId == 10)) {
+            jdbcTemplate.update(
+                    "UPDATE pos_main_delivery_order_tb SET status_id = ?, delivered_date = NOW() WHERE delivery_id = ?",
+                    statusId, deliveryId
+            );
+        } else {
+            jdbcTemplate.update(
+                    "UPDATE pos_main_delivery_order_tb SET status_id = ? WHERE delivery_id = ?",
+                    statusId, deliveryId
+            );
+        }
     }
 
     /**
